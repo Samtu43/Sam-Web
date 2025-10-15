@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changer</title>
+  <link rel="stylesheet" href="design.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .color-section {
+      padding: 100px 20px;
+      flex-grow: 1;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #ccc;
+      margin-bottom: 40px;
+    }
+
+    #colorBox {
+      width: 220px;
+      height: 220px;
+      background-color: #1f1f1f;
+      border-radius: 15px;
+      margin: 0 auto 30px;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+      transition: background-color 0.4s ease;
+    }
+
+    .color-btn {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, #00d4ff, #0077ff);
+      color: #fff;
+      transition: 0.3s ease;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <section class="color-section">
+    <h1>JavaScript Color Changer</h1>
+    <p>Click the button below to change the box’s background color!</p>
+
+    <div id="colorBox"></div>
+    <button class="color-btn" onclick="changeColor()">Change Color</button>
+  </section>
+
+  <footer>
+    <p>Sam M. Mariscal</p>
+  </footer>
+
+  <script>
+    function changeColor() {
+      const box = document.getElementById("colorBox");
+      const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+      box.style.backgroundColor = randomColor;
+    }
+  </script>
+</body>
+</html>
